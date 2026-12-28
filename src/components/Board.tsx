@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { POINTS, type ContestItem, type Player, type Progress, type Status } from "@/lib/types";
 import { usePins } from "@/lib/usePins";
 import ItemCard from "./ItemCard";
+import PinDialog from "./PinDialog";
 
 type State = {
   progress: Record<string, Progress>;
@@ -17,6 +18,7 @@ export default function Board({ items }: { items: ContestItem[] }) {
   const [state, setState] = useState<State | null>(null);
   const [pins, setPin] = usePins();
   const [tab, setTab] = useState<Player>(1);
+  const [unlocking, setUnlocking] = useState<Player | null>(null);
 
   const refresh = useCallback(async () => {
     const res = await fetch("/api/progress", { cache: "no-store" });
@@ -53,11 +55,6 @@ export default function Board({ items }: { items: ContestItem[] }) {
   const leader =
     scores[0].points === scores[1].points ? null : scores[0].points > scores[1].points ? 1 : 2;
 
-  function unlock(player: Player) {
-    const pin = window.prompt(`PIN for ${state?.players[player] ?? `Player ${player}`}`);
-    if (!pin) return;
-    setPin(player, pin);
-  }
 
   function lock(player: Player) {
     setPin(player, null);
@@ -74,7 +71,7 @@ export default function Board({ items }: { items: ContestItem[] }) {
           {name(1)} vs {name(2)}
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-          Hard open-source issues, split evenly. A PR counts once it has its link and screenshots of the
+          Open-source issues, split evenly. A PR counts once it has its link and screenshots of the
           tests: 2 points for a PR opened, 3 once it&apos;s merged.
         </p>
         {state?.usingMemoryStore ? (
@@ -114,7 +111,7 @@ export default function Board({ items }: { items: ContestItem[] }) {
                   Lock editing
                 </button>
               ) : (
-                <button onClick={() => unlock(score.player)} className="text-xs text-emerald-400 underline">
+                <button onClick={() => setUnlocking(score.player)} className="text-xs text-emerald-400 underline">
                   I&apos;m {name(score.player)}: unlock editing
                 </button>
               )}
@@ -152,6 +149,15 @@ export default function Board({ items }: { items: ContestItem[] }) {
           ))}
         </ul>
       )}
+      <PinDialog
+        player={unlocking}
+        name={unlocking ? name(unlocking) : ""}
+        onClose={() => setUnlocking(null)}
+        onUnlock={(player, pin) => {
+          setPin(player, pin);
+          setUnlocking(null);
+        }}
+      />
     </main>
   );
 }

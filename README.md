@@ -1,6 +1,6 @@
 # OSS Race
 
-Two developers, hard open-source issues split evenly, one scoreboard.
+Two developers, open-source issues split evenly, one scoreboard.
 
 Each player gets the same number of issues (an odd number, so there's no tie on count). Progress is shared live: both players see each other's status, PR links and test screenshots.
 

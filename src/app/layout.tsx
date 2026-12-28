@@ -7,7 +7,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "OSS Race",
-  description: "Two developers, hard open-source issues, one scoreboard.",
+  description: "Two developers, open-source issues, one scoreboard.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

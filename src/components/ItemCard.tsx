@@ -92,7 +92,7 @@ export default function ItemCard({ item, progress, pin, onChange }: Props) {
           <a href={item.url} target="_blank" rel="noreferrer" className="text-emerald-400 underline">
             Open the issue
           </a>
-          <Detail label="Why it's hard" text={item.whyHard} />
+          <Detail label="The challenge" text={item.whyHard} />
           <Detail label="How to test" text={item.howToTest} />
           <Detail label="Screenshot as proof" text={item.evidence} />
           <Detail label="Repo rules" text={item.rules} />
